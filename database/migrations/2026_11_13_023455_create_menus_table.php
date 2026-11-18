@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('nama_menu');
             $table->integer('harga');
-            $table->string('kategori')->default('Minuman');
+            $table->enum('resep', ['Tersedia', 'Tidak Tersedia']);
             $table->enum('status', ['Tersedia', 'Habis'])->default('Tersedia');
+            $table->decimal('hpp', 12, 2)->nullable();
+            $table->decimal('margin', 12, 2)->nullable();
             $table->timestamps();
         });
     }

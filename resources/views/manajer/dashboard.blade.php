@@ -25,7 +25,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
                 <div class="card-body">
                     <h5 class="fw-bold text-dark mb-2">Resep</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
+                    <a href="{{ route('manajer.resep.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
                 </div>
             </div>
         </div>
@@ -34,7 +34,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
                 <div class="card-body">
                     <h5 class="fw-bold text-dark mb-2">Bahan</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
+                    <a href="{{ route('manajer.bahan') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
                 </div>
             </div>
         </div>
@@ -42,30 +42,11 @@
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
                 <div class="card-body">
-                    <h5 class="fw-bold text-dark mb-2">Stok Masuk</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
+                    <h5 class="fw-bold text-dark mb-2">Stok Barang</h5>
+                    <a href="{{ route('manajer.stok-masuk.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 mt-2">Lihat Detail</a>
                 </div>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
-                <div class="card-body">
-                    <h5 class="fw-bold text-dark mb-2">Import CSV</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
-                <div class="card-body">
-                    <h5 class="fw-bold text-dark mb-2">Supplier</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
-                </div>
-            </div>
-        </div>
-
 
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
