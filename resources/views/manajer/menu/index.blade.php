@@ -65,8 +65,9 @@
                             </td>
                             <td>Rp {{ number_format($menu->harga, 0, ',', '.') }}</td>
                         <td>
-                            <span class="badge {{ $menu->resep == 'Tersedia' ? 'bg-success' : 'bg-danger' }}">
-                                {{ $menu->resep }}
+                            @php($statusResep = $menu->resep_status_tampil ?? $menu->resep)
+                            <span class="badge {{ $statusResep == 'Tersedia' ? 'bg-success' : 'bg-danger' }}">
+                                {{ $statusResep }}
                             </span>
                         </td>
                         <td>

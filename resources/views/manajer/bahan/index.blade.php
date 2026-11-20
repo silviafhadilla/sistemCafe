@@ -84,7 +84,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-muted py-3">Belum ada data bahan baku.</td>
+                        <td colspan="8" class="text-muted py-3">Belum ada data bahan baku.</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -140,3 +140,18 @@
     </div>
 </div>
 @endsection
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.querySelector('input[name="search"]');
+        if (searchInput && searchInput.form) {
+            let timer;
+            searchInput.addEventListener('input', function () {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    searchInput.form.submit();
+                }, 350);
+            });
+        }
+    });
+</script>

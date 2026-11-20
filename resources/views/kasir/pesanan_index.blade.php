@@ -33,7 +33,6 @@
         </li>
     </ul>
 
-    <!-- Tabel Daftar Pesanan -->
     <div class="card shadow-sm p-3">
         <div class="table-responsive">
             <table class="table table-bordered align-middle">
@@ -41,23 +40,35 @@
                     <tr>
                         <th>ID Pesanan</th>
                         <th>Nomor Meja</th>
+                        <th>Menu yang Dipesan</th>
                         <th>Metode Bayar</th>
                         <th>Total Harga</th>
                         <th>Status</th>
+                        <th class="text-center">Struk</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($pesanans as $pesanan)
                     <tr>
-                        <td>#{{ $pesanan->id }}</td>
+                        <td>#ORD{{ str_pad($pesanan->id, 3, '0', STR_PAD_LEFT) }}</td>
                         <td>Meja {{ $pesanan->nomor_meja }}</td>
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                @foreach($pesanan->detailPesanans as $detail)
+                                    <li>{{ $detail->menu->nama_menu ?? 'Menu' }} ({{ $detail->jumlah }}x)</li>
+                                @endforeach
+                            </ul>
+                        </td>
                         <td>{{ $pesanan->metode_bayar }}</td>
                         <td>Rp {{ number_format($pesanan->total, 0, ',', '.') }}</td>
                         <td>
                             <span class="badge bg-{{ $pesanan->status == 'Baru' ? 'warning' : ($pesanan->status == 'Diproses' ? 'info' : 'success') }}">
                                 {{ $pesanan->status }}
                             </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ route('kasir.pesanan.struk', $pesanan->id) }}" class="btn btn-sm btn-outline-dark" target="_blank">Lihat Struk</a>
                         </td>
                         <td class="text-center">
                             @if($pesanan->status == 'Baru')
@@ -84,7 +95,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted">Tidak ada pesanan dengan status "{{ $status }}".</td>
+                        <td colspan="8" class="text-center text-muted">Tidak ada pesanan dengan status "{{ $status }}".</td>
                     </tr>
                     @endforelse
                 </tbody>

@@ -7,7 +7,7 @@
         <a href="{{ route('kasir.dashboard') }}" class="btn btn-secondary btn-sm">Kembali ke Dashboard</a>
     </div>
 
-    @if($errors->any())
+    @if($errors->any()) 
         <div class="alert alert-danger">
             <ul class="mb-0">
                 @foreach($errors->all() as $error)
@@ -27,7 +27,7 @@
                     <div class="mb-3">
                         <label for="nomor_meja" class="form-label">Nomor Meja (1 - 10)</label>
                         <input type="number" name="nomor_meja" id="nomor_meja" class="form-control" min="1" max="10" required>
-                        <small class="text-muted">Wajib diisi angka antara 1 sampai 10.</small>
+                        <small class="text-muted">Wajib diisi</small>
                     </div>
 
                     <div class="mb-3">
@@ -57,10 +57,19 @@
                             <tbody>
                                 @forelse($menus as $menu)
                                 <tr>
-                                    <td>{{ $menu->nama_menu }}</td>
+                                    <td>
+                                        {{ $menu->nama_menu }}
+                                        @if(!empty($menu->is_habis))
+                                            <span class="badge bg-danger ms-1">Habis</span>
+                                        @endif
+                                    </td>
                                     <td>Rp {{ number_format($menu->harga, 0, ',', '.') }}</td>
                                     <td class="text-center">
-                                        <input type="number" name="menu[{{ $menu->id }}]" class="form-control form-control-sm text-center" min="0" value="0">
+                                        @if(!empty($menu->is_habis))
+                                            <input type="number" class="form-control form-control-sm text-center" value="0" disabled>
+                                        @else
+                                            <input type="number" name="menu[{{ $menu->id }}]" class="form-control form-control-sm text-center" min="0" value="0">
+                                        @endif
                                     </td>
                                 </tr>
                                 @empty

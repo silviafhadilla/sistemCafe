@@ -26,31 +26,29 @@ class BahanController extends Controller
         return !empty(trim($line));
     }));
 
-    // Hapus header
     array_shift($data);
 
     DB::transaction(function () use ($data) {
         foreach ($data as $row) {
             if (count($row) >= 5) {
-                $kode      = trim($row[0]); // Kolom ke-1: kode
-                $namaBahan = trim($row[1]); // Kolom ke-2: nama_bahan
-                $stokAwal  = trim($row[2]); // Kolom ke-3: stok_awal
-                $satuan    = strtolower(trim($row[3])); // Kolom ke-4: satuan
-                $hargaAwal = trim($row[4]); // Kolom ke-5: harga_per_satuan (misal: harga per kg/liter)
+                $kode      = trim($row[0]); 
+                $namaBahan = trim($row[1]); 
+                $stokAwal  = trim($row[2]); 
+                $satuan    = strtolower(trim($row[3])); 
+                $hargaAwal = trim($row[4]); 
 
                 $stokFinal = $stokAwal !== '' ? (float)$stokAwal : 0;
                 $hargaFinal = $hargaAwal !== '' ? (float)$hargaAwal : 0;
                 $satuanFinal = $satuan;
 
-                // Konversi otomatis jika satuan dari KG atau Liter
                 if ($satuan === 'kg') {
                     $satuanFinal = 'g';
-                    $stokFinal = $stokFinal * 1000; // Konversi stok kg ke gram
-                    $hargaFinal = $hargaFinal / 1000; // Konversi harga dari per kg menjadi per gram
+                    $stokFinal = $stokFinal * 1000; 
+                    $hargaFinal = $hargaFinal / 1000; 
                 } elseif ($satuan === 'liter' || $satuan === 'l') {
                     $satuanFinal = 'ml';
-                    $stokFinal = $stokFinal * 1000; // Konversi stok liter ke ml
-                    $hargaFinal = $hargaFinal / 1000; // Konversi harga dari per liter menjadi per ml
+                    $stokFinal = $stokFinal * 1000; 
+                    $hargaFinal = $hargaFinal / 1000; 
                 }
 
                 if (!empty($kode)) {
@@ -60,7 +58,7 @@ class BahanController extends Controller
                             'nama_bahan'    => $namaBahan,
                             'stok'          => $stokFinal,
                             'satuan'        => $satuanFinal,
-                            'harga'         => $hargaFinal, // Harga sudah otomatis jadi per gram/ml
+                            'harga'         => $hargaFinal, 
                             'batas_minimum' => 0,
                         ]
                     );
@@ -71,10 +69,18 @@ class BahanController extends Controller
 
     return redirect()->back()->with('success', 'Data bahan, konversi satuan, dan harga otomatis berhasil diimpor!');
 }
-    public function index()
+    public function index(Request $request)
     {
-        $bahans = Bahan::all();
-        return view('manajer.bahan.index', compact('bahans'));
+        $search = $request->input('search');
+
+        $bahans = Bahan::when($search, function ($query, $search) {
+            return $query->where(function ($q) use ($search) {
+                $q->where('nama_bahan', 'like', "%{$search}%")
+                  ->orWhere('kode_bahan', 'like', "%{$search}%");
+            });
+        })->get();
+
+        return view('manajer.bahan.index', compact('bahans', 'search'));
     }
 
     public function sinkronisasiHargaBahan()

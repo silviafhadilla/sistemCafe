@@ -9,58 +9,86 @@ use Illuminate\Support\Facades\DB;
 
 class MenuController extends Controller
 {
-
     public function import(Request $request)
-{
-    $request->validate([
-        'file_csv' => 'required|mimes:csv,txt',
-    ]);
+    {
+        $request->validate([
+            'file_csv' => 'required|mimes:csv,txt',
+        ]);
 
-    $file = $request->file('file_csv');
-    $path = $file->getRealPath();
+        $file = $request->file('file_csv');
+        $path = $file->getRealPath();
 
-    $content = file_get_contents($path);
-    $lines = preg_split('/\r\n|\r|\n/', $content);
-    
-    $data = array_map('str_getcsv', array_filter($lines, function($line) {
-        return !empty(trim($line));
-    }));
+        $content = file_get_contents($path);
+        $lines = preg_split('/\r\n|\r|\n/', $content);
 
-    array_shift($data);
+        $data = array_map('str_getcsv', array_filter($lines, function ($line) {
+            return !empty(trim($line));
+        }));
 
-    DB::transaction(function () use ($data) {
-        foreach ($data as $row) {
-            if (count($row) >= 4) {
-                $kode      = trim($row[0]); 
-                $namaMenu  = trim($row[1]); 
-                $kategori  = trim($row[2]); 
-                $hargaJual = trim($row[3]); 
+        array_shift($data);
 
-                if (!empty($namaMenu)) {
-                    Menu::updateOrCreate(
-                        ['nama_menu' => $namaMenu],
-                        [
-                            'kode'     => $kode, 
-                            'harga'    => $hargaJual !== '' ? $hargaJual : 0,
-                            'kategori' => $kategori,
-                            'resep'    => 'Tersedia',
-                            'status'   => 'Aktif',
-                        ]
-                    );
+        DB::transaction(function () use ($data) {
+            foreach ($data as $row) {
+                if (count($row) >= 4) {
+                    $kode      = trim($row[0]);
+                    $namaMenu  = trim($row[1]);
+                    $kategori  = trim($row[2]);
+                    $hargaJual = trim($row[3]);
+
+                    if (!empty($namaMenu)) {
+                        Menu::updateOrCreate(
+                            ['nama_menu' => $namaMenu],
+                            [
+                                'kode'     => $kode,
+                                'harga'    => $hargaJual !== '' ? $hargaJual : 0,
+                                'kategori' => $kategori,
+                                'resep'    => 'Tersedia',
+                                'status'   => 'Aktif',
+                            ]
+                        );
+                    }
                 }
             }
-        }
-    });
+        });
 
-    return redirect()->back()->with('success', 'Data menu dan kode berhasil diimpor!');
-}
+        ResepController::hitungUlangSemuaMenu();
+
+        return redirect()->back()->with('success', 'Data menu dan kode berhasil diimpor!');
+    }
+
     public function index(Request $request)
     {
+        ResepController::hitungUlangSemuaMenu();
+
         $search = $request->input('search');
 
-        $menus = Menu::when($search, function ($query, $search) {
-            return $query->where('nama_menu', 'like', "%{$search}%");
-        })->latest()->get();
+        $menus = Menu::with('reseps')
+            ->when($search, function ($query, $search) {
+                return $query->where('nama_menu', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->get();
+
+        $bahanByKey = [];
+        foreach (Bahan::all() as $b) {
+            $bahanByKey[ResepController::normalizeBahan($b->nama_bahan)] = $b;
+        }
+
+        foreach ($menus as $menu) {
+            if ($menu->reseps->isNotEmpty()) {
+                $bahanCukup = true;
+                foreach ($menu->reseps as $resepItem) {
+                    $bahan = $bahanByKey[ResepController::normalizeBahan($resepItem->bahan)] ?? null;
+                    if (!$bahan || $bahan->stok < $resepItem->takaran) {
+                        $bahanCukup = false;
+                        break;
+                    }
+                }
+                $menu->resep_status_tampil = $bahanCukup ? 'Tersedia' : 'Tidak Tersedia';
+            } else {
+                $menu->resep_status_tampil = $menu->resep ?: 'Tidak Tersedia';
+            }
+        }
 
         return view('manajer.menu.index', compact('menus', 'search'));
     }
@@ -78,7 +106,7 @@ class MenuController extends Controller
         $validatedData = $request->validate([
             'nama_menu' => 'required|string|max:255',
             'harga' => 'required|numeric',
-            'kategori' => 'required|in:Makanan,Minuman', // Tambahan validasi kategori
+            'kategori' => 'required|in:Makanan,Minuman',
             'resep' => 'required|in:Tersedia,Tidak Tersedia',
             'status' => 'required|in:Aktif,Nonaktif',
         ]);
@@ -86,9 +114,9 @@ class MenuController extends Controller
         Menu::create([
             'nama_menu' => $request->nama_menu,
             'harga' => $request->harga,
-            'kategori' => $request->kategori, // Simpan kategori
-            'resep' => $request->resep,     
-            'status' => $request->status,   
+            'kategori' => $request->kategori,
+            'resep' => $request->resep,
+            'status' => $request->status,
             'hpp' => 0,
             'margin' => $request->harga,
         ]);
@@ -103,27 +131,29 @@ class MenuController extends Controller
     }
 
     public function update(Request $request, $id)
-{
-    $menu = Menu::findOrFail($id);
+    {
+        $menu = Menu::findOrFail($id);
 
-    $request->validate([
-        'nama_menu' => 'required|string|max:255',
-        'harga' => 'required|numeric',
-        'kategori' => 'required|in:Makanan,Minuman',
-        'resep' => 'required|in:Tersedia,Tidak Tersedia',
-        'status' => 'required|in:Aktif,Nonaktif',
-    ]);
+        $request->validate([
+            'nama_menu' => 'required|string|max:255',
+            'harga' => 'required|numeric',
+            'kategori' => 'required|in:Makanan,Minuman',
+            'resep' => 'required|in:Tersedia,Tidak Tersedia',
+            'status' => 'required|in:Aktif,Nonaktif',
+        ]);
 
-    $menu->update([
-        'nama_menu' => $request->nama_menu,
-        'harga' => $request->harga,
-        'kategori' => $request->kategori, 
-        'resep' => $request->resep,
-        'status' => $request->status,
-        'hpp' => $request->hpp ?? $menu->hpp,
-        'margin' => $request->margin ?? $menu->margin,
-    ]);
+        $menu->update([
+            'nama_menu' => $request->nama_menu,
+            'harga' => $request->harga,
+            'kategori' => $request->kategori,
+            'resep' => $request->resep,
+            'status' => $request->status,
+            'hpp' => $request->hpp ?? $menu->hpp,
+            'margin' => $request->margin ?? $menu->margin,
+        ]);
 
-    return redirect()->route('manajer.menu')->with('success', 'Menu Berhasil Diperbarui');
-}
+        ResepController::hitungUlangSemuaMenu();
+
+        return redirect()->route('manajer.menu')->with('success', 'Menu Berhasil Diperbarui');
+    }
 }

@@ -1,8 +1,7 @@
-@extends('layouts.app') {{-- Sesuaikan dengan layout utama project kamu --}}
+@extends('layouts.app') 
 
 @section('content')
 <div class="container py-4">
-    <!-- Header Dashboard Kasir -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="fw-bold">Dashboard Kasir</h2>
@@ -37,7 +36,6 @@
             </div>
         </div>
 
-        <!-- 2. Pesanan Baru -->
         <div class="col-md-6 col-lg-3">
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body d-flex flex-column justify-content-between">
@@ -51,7 +49,6 @@
         </div>
 
 
-    <!-- Tambahan Bagian / Tombol Reset Password Pelanggan -->
     <div class="row mt-5">
         <div class="col-12">
             <div class="card shadow-sm border-0 bg-light">

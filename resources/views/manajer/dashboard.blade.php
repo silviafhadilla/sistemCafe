@@ -52,7 +52,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-dark border-4">
                 <div class="card-body">
                     <h5 class="fw-bold text-dark mb-2">Laporan</h5>
-                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
+                    <a href="{{ route('manajer.laporan.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">Lihat Detail</a>
                 </div>
             </div>
         </div>

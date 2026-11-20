@@ -8,6 +8,7 @@ use App\Http\Controllers\ResepController;
 use App\Http\Controllers\BahanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\LaporanController;
 
 
 Route::get('/', [LoginController::class, 'showLoginForm']);
@@ -116,4 +117,14 @@ Route::middleware(['auth'])->prefix('kasir')
     ->name('pelanggan.index');
     Route::post('/pelanggan/{id}/reset-password', [PelangganController::class, 'resetPassword'])
     ->name('pelanggan.resetPassword');
+
+    Route::get('/pesanan/{id}', [PesananController::class, 'show'])
+    ->name('pesanan.show');
+
+    Route::get('/pesanan/{id}/struk', [PesananController::class, 'struk'])
+    ->name('pesanan.struk');
+});
+
+Route::middleware(['auth'])->prefix('manajer')->name('manajer.')->group(function () {
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });

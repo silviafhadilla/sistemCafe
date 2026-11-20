@@ -22,7 +22,6 @@
         </form>
     </div>
 
-    <!-- Tabel Daftar Pelanggan -->
     <div class="card shadow-sm p-3">
         <div class="table-responsive">
             <table class="table table-bordered align-middle">
