@@ -1,4 +1,4 @@
-@extends('layouts.app') 
+@extends('layouts.app')
 
 @section('content')
 <div class="container py-4">
@@ -23,7 +23,6 @@
     </div>
 
     <div class="row g-4">
-        
         <div class="col-md-6 col-lg-3">
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body d-flex flex-column justify-content-between">
@@ -31,7 +30,7 @@
                         <h5 class="card-title fw-bold text-primary">Buat Pesanan</h5>
                         <p class="card-text text-muted small">Input pesanan baru untuk pelanggan offline.</p>
                     </div>
-                    <a href="{{ route('kasir.pesanan.create') }}" class="btn btn-primary w-100 mt-3">Buka </a>
+                    <a href="{{ route('kasir.pesanan.create') }}" class="btn btn-primary w-100 mt-3">Buka</a>
                 </div>
             </div>
         </div>
@@ -47,7 +46,7 @@
                 </div>
             </div>
         </div>
-
+    </div>
 
     <div class="row mt-5">
         <div class="col-12">
@@ -57,11 +56,10 @@
                         <h5 class="fw-bold mb-1">Bantuan Pelanggan (Lupa Password)</h5>
                         <p class="text-muted small mb-0">Bantu reset password akun pelanggan APK menjadi password sementara.</p>
                     </div>
-                    <a href="{{ route('kasir.pelanggan.index') }}" class="btn btn-dark btn-sm">Kelola Akun Pelanggan</a>
+                    <a href="{{ url('/kasir/pelanggan') }}" class="btn btn-dark btn-sm">Kelola Akun Pelanggan</a>
                 </div>
             </div>
         </div>
     </div>
-
 </div>
 @endsection

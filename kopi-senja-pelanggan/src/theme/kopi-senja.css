@@ -1,0 +1,279 @@
+:root {
+  --ks-bg: #f6f2ed;
+  --ks-surface: #ffffff;
+  --ks-ink: #1e1612;
+  --ks-muted: #6e5d53;
+  --ks-border: #e7dfd6;
+  --ks-espresso: #2c1d16;
+  --ks-caramel: #9c5a2b;
+  --ks-caramel-soft: #f5ebe2;
+}
+
+ion-header.ks-header ion-toolbar {
+  --background: var(--ks-espresso);
+  --color: #faf6f1;
+  --border-color: transparent;
+}
+
+ion-content.ks-content {
+  --background: var(--ks-bg);
+}
+
+.ks-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 92px;
+}
+
+.ks-hero {
+  background: linear-gradient(135deg, var(--ks-espresso) 0%, #462c1f 100%);
+  color: #faf6f1;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.ks-hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4dec8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.ks-hero h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ks-hero p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: #e6d7c9;
+}
+
+.ks-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ks-muted);
+  margin: 16px 2px 6px;
+}
+
+.ks-card {
+  background: var(--ks-surface);
+  border: 1px solid var(--ks-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(44, 29, 22, 0.04);
+  margin: 0 0 12px;
+}
+
+.ks-card ion-card-header {
+  padding: 14px 16px 6px;
+}
+
+.ks-card ion-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ks-ink);
+}
+
+.ks-card ion-card-content {
+  padding: 8px 16px 16px;
+}
+
+.ks-row-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --border-color: var(--ks-border);
+}
+
+.ks-row-item h2 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ks-ink);
+  margin-bottom: 2px;
+}
+
+.ks-row-item p {
+  font-size: 0.85rem;
+  color: var(--ks-muted);
+}
+
+.ks-price-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ks-caramel);
+}
+
+.ks-qty-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ks-caramel-soft);
+  padding: 3px 6px;
+  border-radius: 999px;
+}
+
+.ks-qty-box ion-button {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  --border-color: var(--ks-caramel);
+  --color: var(--ks-espresso);
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+}
+
+.ks-qty-val {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ks-ink);
+}
+
+.ks-summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 0.9rem;
+  color: var(--ks-muted);
+}
+
+.ks-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #d6c8ba;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ks-ink);
+}
+
+.ks-btn-primary {
+  --background: var(--ks-espresso);
+  --background-hover: #3b271e;
+  --color: #ffffff;
+  --border-radius: 12px;
+  font-weight: 600;
+  height: 44px;
+}
+
+.ks-btn-outline {
+  --border-color: var(--ks-caramel);
+  --color: var(--ks-caramel);
+  --border-radius: 12px;
+  font-weight: 600;
+  height: 42px;
+}
+
+.ks-struk-header-box {
+  background: var(--ks-caramel-soft);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.ks-struk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  font-size: 0.84rem;
+  color: var(--ks-muted);
+}
+
+.ks-struk-grid strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.94rem;
+  color: var(--ks-ink);
+}
+
+ion-footer.ks-footer ion-toolbar {
+  --background: #ffffff;
+  --border-color: var(--ks-border);
+  padding: 2px 8px;
+}
+
+.ks-bottom-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.ks-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ks-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ks-nav-btn.is-active {
+  background: var(--ks-caramel-soft);
+  color: var(--ks-espresso);
+}
+
+.ks-auth-wrap {
+  max-width: 440px;
+  margin: 12px auto 24px;
+}
+
+.ks-auth-input {
+  --background: var(--ks-bg);
+  --border-radius: 12px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --inner-padding-end: 0;
+  border: 1px solid var(--ks-border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.ks-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ks-struk-mini-btn {
+  --border-color: var(--ks-caramel);
+  --color: var(--ks-caramel);
+  --border-radius: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+}
+
+.ks-logout-btn {
+  --color: #f4dec8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

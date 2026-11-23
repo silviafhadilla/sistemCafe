@@ -1,0 +1,7 @@
+{
+  "name": "kopi-senja-pelanggan",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

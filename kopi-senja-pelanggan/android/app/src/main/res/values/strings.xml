@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kopi Senja</string>
+    <string name="title_activity_main">Kopi Senja</string>
+    <string name="package_name">com.kopisenja.app</string>
+    <string name="custom_url_scheme">com.kopisenja.app</string>
+</resources>

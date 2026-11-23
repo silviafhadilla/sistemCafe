@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('password');
-            $table->enum('role', ['Manajer', 'Kasir']);
+            $table->enum('role', ['Manajer', 'Kasir', 'pelanggan']);
             $table->timestamps();
         });
     }
